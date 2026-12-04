@@ -1,0 +1,23 @@
+name: quotes-demo
+start_url: https://quotes.toscrape.com/
+max_pages: 3
+delay_seconds: 0.5
+wait_timeout_seconds: 15
+headless: true
+output: data/quotes.jsonl
+page:
+  next_selector: "li.next > a"
+  wait_selector: ".quote"
+item:
+  selector: ".quote"
+  fields:
+    text:
+      selector: ".text"
+    author:
+      selector: ".author"
+    tags:
+      selector: ".tags .tag"
+      many: true
+    author_link:
+      selector: "a"
+      attr: "href"
